@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>密室行业数据报告 2025.05-2026.04</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+:root{--blue:#2563EB;--blue-l:#EFF6FF;--green:#10B981;--amber:#F59E0B;--red:#EF4444;--purple:#8B5CF6;--sky:#0EA5E9;--border:#E2E8F0;--bg:#F8FAFC;--text:#1E293B;--muted:#64748B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.hdr{background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 60%,#0EA5E9 100%);color:#fff;padding:36px 48px 30px;overflow:hidden;position:relative}
+.hdr::after{content:'';position:absolute;right:-100px;top:-100px;width:450px;height:450px;background:rgba(255,255,255,0.05);border-radius:50%}
+.hdr h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+.hdr p{margin-top:8px;font-size:13px;opacity:.85}
+.badges{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:4px 13px;font-size:12px}
+.wrap{max-width:1300px;margin:0 auto;padding:32px 20px 60px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.kpi-lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
+.kpi-val{font-size:24px;font-weight:700;color:var(--blue)}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.kpi-tr{font-size:12px;font-weight:600;margin-top:5px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.sec{margin-bottom:38px}
+.sec-ttl{font-size:17px;font-weight:700;padding-left:13px;border-left:4px solid var(--blue);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;background:var(--blue-l);color:var(--blue);border-radius:4px;padding:2px 8px;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card.full{grid-column:1/-1}
+.card-ttl{font-size:13px;font-weight:600;margin-bottom:3px}
+.card-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.ch{width:100%;height:270px}
+.ch.h360{height:360px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#F1F5F9;color:var(--muted);padding:9px 11px;font-weight:600;text-align:right;border-bottom:2px solid var(--border);white-space:nowrap}
+th:nth-child(1),th:nth-child(2){text-align:left}
+td{padding:8px 11px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+td:nth-child(1),td:nth-child(2){text-align:left}
+tr:hover td{background:#F8FAFC}
+.gtag{display:inline-block;background:#EDE9FE;color:#5B21B6;border-radius:4px;padding:1px 7px;font-size:11px}
+.pos{color:var(--green);font-weight:600}.neg{color:var(--red);font-weight:600}
+.sum-box{background:#fff;border-radius:12px;padding:26px 30px;border:1px solid var(--border);margin-top:30px}
+.sum-box h3{font-size:15px;font-weight:700;margin-bottom:16px;color:var(--blue)}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:760px){.sum-grid{grid-template-columns:1fr}}
+.si h4{font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+.si ul{list-style:none}
+.si li{font-size:12.5px;color:var(--muted);margin-bottom:7px;padding-left:14px;position:relative;line-height:1.6}
+.si li::before{content:"•";position:absolute;left:0;color:var(--blue);font-weight:700}
+.hl{color:var(--text);font-weight:600}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:18px;border-top:1px solid var(--border);background:#fff;margin-top:40px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>🔐 密室行业数据报告</h1>
+  <p>数据来源：美团乐生活玩乐亲子和车宠XBR看板（ID: 32028）· 互动玩乐 - 密室 · 近一年完整数据</p>
+  <div class="badges">
+    <span class="badge">📅 统计周期：2025-05 ~ 2026-04</span>
+    <span class="badge">📊 89项核心指标</span>
+    <span class="badge">🗂 6大数据板块</span>
+    <span class="badge">⏱ 生成时间：2026-05-11</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- KPI卡 -->
+<div class="sec">
+  <div class="sec-ttl">📌 核心 KPI 看板 <span class="tag">2026-04 最新 vs 同比/环比</span></div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">实付GTV（2026-04）</div><div class="kpi-val">198.71<small style="font-size:13px;font-weight:400;color:var(--muted)"> 百万</small></div><div class="kpi-sub">全年峰值：2025-08 / 358.15M</div><div class="kpi-tr dn">▼ YoY -0.2% &nbsp; <span class="up">↑ MoM +5.7%</span></div></div>
+    <div class="kpi"><div class="kpi-lbl">日均支付订单量（2026-04）</div><div class="kpi-val">24.92<small style="font-size:13px;font-weight:400;color:var(--muted)"> 千单</small></div><div class="kpi-sub">低谷：2025-09 / 19.27K</div><div class="kpi-tr up">▲ 较低谷回升 +29%</div></div>
+    <div class="kpi"><div class="kpi-lbl">日均App大搜QV（2026-04）</div><div class="kpi-val">445.73<small style="font-size:13px;font-weight:400;color:var(--muted)"> 千次</small></div><div class="kpi-sub">全年峰值：2025-08 / 789.0K</div><div class="kpi-tr up">▲ 较低谷2025-11回升 +21%</div></div>
+    <div class="kpi"><div class="kpi-lbl">税后财务收入（2026-04）</div><div class="kpi-val">18.58<small style="font-size:13px;font-weight:400;color:var(--muted)"> 百万</small></div><div class="kpi-sub">峰值：2025-08 / 33.19M</div><div class="kpi-tr dn">▼ 较峰值回落 -44%</div></div>
+    <div class="kpi"><div class="kpi-lbl">日均交易在线门店数（2026-04）</div><div class="kpi-val">1.97<small style="font-size:13px;font-weight:400;color:var(--muted)"> 千家</small></div><div class="kpi-sub">峰值：2025-08 / 2.14K</div><div class="kpi-tr dn">▼ 全年缓慢下降 -7.9%</div></div>
+    <div class="kpi"><div class="kpi-lbl">支付动销率（2026-04）</div><div class="kpi-val">80.3<small style="font-size:13px;font-weight:400;color:var(--muted)"> %</small></div><div class="kpi-sub">峰值：2025-07 / 89.5%</div><div class="kpi-tr up">▲ 较低谷2025-09回升 +4pct</div></div>
+    <div class="kpi"><div class="kpi-lbl">直播支付GTV（2026-04）</div><div class="kpi-val">24.83<small style="font-size:13px;font-weight:400;color:var(--muted)"> 百万</small></div><div class="kpi-sub">峰值：2025-12 / 47.05M</div><div class="kpi-tr up">▲ 较年初5月增长 +210%</div></div>
+    <div class="kpi"><div class="kpi-lbl">货币化率（2026-04）</div><div class="kpi-val">10.0<small style="font-size:13px;font-weight:400;color:var(--muted)"> %</small></div><div class="kpi-sub">剔预估返佣货币化率</div><div class="kpi-tr up">▲ 全年维持9.5%~10.2%稳定</div></div>
+  </div>
+</div>
+
+<!-- 交易板块 -->
+<div class="sec">
+  <div class="sec-ttl">💰 交易板块 <span class="tag">GTV · 订单 · 单均价 · 渠道结构</span></div>
+  <div class="cgrid">
+    <div class="card full"><div class="card-ttl">实付GTV月度趋势及渠道拆解（百万元）</div><div class="card-sub">2025-08为全年峰值358M，2025-09暑假结束后急降至180M，2026年春节前后回升至242M。直播渠道全年快速增长</div><div class="ch h360" id="c1"></div></div>
+    <div class="card"><div class="card-ttl">日均支付订单量趋势（千单/天）</div><div class="card-sub">旺淡季落差超100%，暑期峰值38.6K，10月回升至28.5K，年初最强月2026-02达33.7K</div><div class="ch" id="c2"></div></div>
+    <div class="card"><div class="card-ttl">各渠道实付单均价趋势（元）</div><div class="card-sub">直播单均价从1562元增至4078元（+161%），扫码单均价持续下降，货架单均价稳在290-340元</div><div class="ch" id="c3"></div></div>
+    <div class="card"><div class="card-ttl">渠道GTV结构占比（2026-04）</div><div class="card-sub">货架+大搜占主导约56%，直播贡献12.5%，扫码贡献15%，多渠道格局形成</div><div class="ch" id="c4"></div></div>
+    <div class="card"><div class="card-ttl">直播 vs 扫码 GTV对比（百万）</div><div class="card-sub">直播GTV 2025-08达峰57.5M，同期超过扫码；2025-09回落后二者趋同，直播稳定在24M左右</div><div class="ch" id="c5"></div></div>
+  </div>
+</div>
+
+<!-- 流量板块 -->
+<div class="sec">
+  <div class="sec-ttl">📱 流量板块 <span class="tag">大搜QV · 意向UV · MAU · 访购率</span></div>
+  <div class="cgrid">
+    <div class="card"><div class="card-ttl">日均大搜QV & 意向UV月度趋势（千）</div><div class="card-sub">大搜QV峰值789K（2025-08），秋冬大幅下滑，2026-02回暖至612K；意向UV同步波动</div><div class="ch" id="c6"></div></div>
+    <div class="card"><div class="card-ttl">意向MAU & 支付用户数（千）</div><div class="card-sub">意向MAU峰值12,069K（2025-07），支付用户与GTV同步；2025-11降至全年低点5,913K</div><div class="ch" id="c7"></div></div>
+    <div class="card"><div class="card-ttl">日均App意向访购率（%）</div><div class="card-sub">访购率维持7%~10%区间，2025-09骤降至6.7%，2026-01回升至8%，整体具韧性</div><div class="ch" id="c8"></div></div>
+    <div class="card"><div class="card-ttl">日均支付用户数趋势（千/天）</div><div class="card-sub">2025-09低谷15.8K，2026-02峰值27.7K，节假日/暑期效应高度明显</div><div class="ch" id="c9"></div></div>
+  </div>
+</div>
+
+<!-- 供给板块 -->
+<div class="sec">
+  <div class="sec-ttl">🏪 供给板块 <span class="tag">门店数 · 动销率 · 店均产出</span></div>
+  <div class="cgrid">
+    <div class="card"><div class="card-ttl">日均可合作/交易在线门店数（千家）</div><div class="card-sub">可合作门店从2.34K缓降至2.17K（-7.3%），交易在线门店从2.10K降至1.97K，供给轻微收缩</div><div class="ch" id="c10"></div></div>
+    <div class="card"><div class="card-ttl">日均交易在线门店支付动销率（%）</div><div class="card-sub">峰值2025-07/08约89.5%，2025-09骤降至76.2%，2026-02回升至86.8%，季节波动明显</div><div class="ch" id="c11"></div></div>
+    <div class="card"><div class="card-ttl">支付动销门店店均GTV（元/家）</div><div class="card-sub">峰值16.5万/店（2025-08），低谷8.4万/店（2025-09），波动接近2倍，门店经营压力大</div><div class="ch" id="c12"></div></div>
+    <div class="card"><div class="card-ttl">支付动销门店店均支付用户数（人/店）</div><div class="card-sub">峰值432人/店（2025-07），低谷207人/店（2025-09），与店均GTV高度一致</div><div class="ch" id="c13"></div></div>
+  </div>
+</div>
+
+<!-- 盈亏板块 -->
+<div class="sec">
+  <div class="sec-ttl">📊 盈亏板块 <span class="tag">财务收入 · 佣金率 · 货币化率 · 美补率</span></div>
+  <div class="cgrid">
+    <div class="card"><div class="card-ttl">税后财务收入结构（百万）</div><div class="card-sub">CPS为主体，CPC发布额占比高且随季节波动，MEM收入稳定，CPM/CPT小额</div><div class="ch" id="c14"></div></div>
+    <div class="card"><div class="card-ttl">佣金率 & 剔预估返佣货币化率（%）</div><div class="card-sub">佣金率5%~6.2%，货币化率9%~10.2%，两者全年波动幅度均在1~1.5pct内，较为稳健</div><div class="ch" id="c15"></div></div>
+    <div class="card"><div class="card-ttl">各渠道消费美补率（%）</div><div class="card-sub">直播美补率最高（1.6~2.4%），货架/扫码约1%，整体补贴克制，有助于降低成本</div><div class="ch" id="c16"></div></div>
+    <div class="card"><div class="card-ttl">实付GTVM值趋势（%）</div><div class="card-sub">从97.2%（2025-05）持续下降至91.9%（2026-04），累计下降5.3pct，需关注履约核销质量</div><div class="ch" id="c17"></div></div>
+  </div>
+</div>
+
+<!-- 商户通 -->
+<div class="sec">
+  <div class="sec-ttl">🔧 商户通板块 <span class="tag">MEM付费门店 · 续约率</span></div>
+  <div class="cgrid">
+    <div class="card"><div class="card-ttl">MEM付费门店数 & 新签门店数（千家）</div><div class="card-sub">付费门店从2.19K缓降至2.05K，新签波动较大（0.02~0.07K/月），ARPU稳定18元/天</div><div class="ch" id="c18"></div></div>
+    <div class="card"><div class="card-ttl">当月MEM付费综合累计续约率（%）</div><div class="card-sub">续约率总体83~93%区间，10月/7月到期集中月份易下滑，需提前做好续约维护</div><div class="ch" id="c19"></div></div>
+  </div>
+</div>
+
+<!-- CPC -->
+<div class="sec">
+  <div class="sec-ttl">📢 CPC广告板块 <span class="tag">曝光 · 点击 · CTR · 消耗</span></div>
+  <div class="cgrid">
+    <div class="card"><div class="card-ttl">CPC有效曝光量 & 点击量（百万）</div><div class="card-sub">峰值均在2025-08（曝光175.9M，点击7.2M），2025-12降至全年低谷（曝光68.7M），CTR反季节回升</div><div class="ch" id="c20"></div></div>
+    <div class="card"><div class="card-ttl">CPC广告UV_CTR趋势（%）</div><div class="card-sub">夏季CTR最低（4.1%），冬春季反弹至7.1%，呈现明显季节性反转规律</div><div class="ch" id="c21"></div></div>
+    <div class="card"><div class="card-ttl">日均CPC门店ARPU & 预算消耗比</div><div class="card-sub">暑期ARPU412元/消耗比65%，冬季降至282元/49%，广告投放效率随客流波动</div><div class="ch" id="c22"></div></div>
+    <div class="card"><div class="card-ttl">日均CPC有效在线门店数 & 渗透率（%）</div><div class="card-sub">CPC门店0.78~0.98K，渗透率48~53%，较为稳定，有提升空间</div><div class="ch" id="c23"></div></div>
+  </div>
+</div>
+
+<!-- 数据明细 -->
+<div class="sec">
+  <div class="sec-ttl">📋 全量数据明细表</div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>板块</th><th>指标名</th><th>单位</th>
+            <th>2025-05</th><th>2025-06</th><th>2025-07</th><th>2025-08</th>
+            <th>2025-09</th><th>2025-10</th><th>2025-11</th><th>2025-12</th>
+            <th>2026-01</th><th>2026-02</th><th>2026-03</th><th>2026-04</th>
+            <th>YoY 2026-03</th><th>YoY 2026-04</th>
+            <th>MoM 2026-03</th><th>MoM 2026-04</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 综合总结 -->
+<div class="sum-box">
+  <h3>📝 密室行业近一年（2025-05~2026-04）波动分析总结</h3>
+  <div class="sum-grid">
+    <div class="si">
+      <h4>🔥 交易 & 流量板块</h4>
+      <ul>
+        <li><span class="hl">暑期效应极显著：</span>2025-07/08为全年GTV峰值（358M），日均订单38.5K+，大搜QV近789K，各项指标均创全年高点，季节性特征强烈</li>
+        <li><span class="hl">秋季腰斩式回落：</span>2025-09 GTV骤降至179.86M（-49.8% MoM），是行业最大挑战，旺淡季落差接近2倍</li>
+        <li><span class="hl">直播渠道高速增长：</span>直播GTV从8M（5月）增至57.5M（8月峰值），直播单均价从1562元增至4078元（+161%），成为增量核心引擎</li>
+        <li><span class="hl">2026年春季恢复：</span>2026-02 GTV 242M同比持平，2026-04 YoY-0.2%，行业整体平稳，展现一定韧性</li>
+        <li><span class="hl">访购率稳健：</span>全年维持7%~10%，即使旺淡季流量差距2倍，转化效率未见明显下滑</li>
+      </ul>
+    </div>
+    <div class="si">
+      <h4>🏪 供给 & 商户通板块</h4>
+      <ul>
+        <li><span class="hl">供给端轻微收缩：</span>可合作门店从2.34K降至2.17K（-7.3%），可能反映部分商家退出或关店，需持续关注</li>
+        <li><span class="hl">动销率季节波动大：</span>暑期动销率接近90%高位，2025-09跌至76.2%，差距约14pct，门店经营挑战在淡季尤为突出</li>
+        <li><span class="hl">店均产出波动近2倍：</span>峰值16.5万/店（2025-08），低谷8.4万/店（2025-09），2026年逐步回升，商家需平衡旺淡季运营</li>
+        <li><span class="hl">MEM付费门店流失：</span>付费门店从2.19K降至2.05K，续约率83~93%，到期集中月份需重点维护，防止流失</li>
+        <li><span class="hl">MEM ARPU稳定：</span>日均ARPU稳定在18元/天，表明MEM产品对在网门店粘性高</li>
+      </ul>
+    </div>
+    <div class="si">
+      <h4>📈 盈亏 & CPC板块</h4>
+      <ul>
+        <li><span class="hl">货币化率稳健：</span>剔预估返佣货币化率全年维持9.5~10.2%，受季节波动影响小，变现能力稳健</li>
+        <li><span class="hl">GTVM值持续下行：</span>从97.2%（2025-05）降至91.9%（2026-04），累计-5.3pct，需关注团购核销/履约质量问题</li>
+        <li><span class="hl">美补率整体克制：</span>货架/扫码约1%，直播约1.6~2.4%，无大规模补贴，有利于长期盈利</li>
+        <li><span class="hl">CPC完全跟随旺淡季：</span>暑期CPC曝光175.9M，冬季降至68M，ARPU412元降至282元，广告效率随客流呈现明显周期性</li>
+        <li><span class="hl">CTR反季节性：</span>夏季CTR最低（4.1%），冬春季反弹至7.1%，反映冬季流量精准度更高或竞争更少</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>数据来源：美团魔数BI · 乐生活玩乐亲子和车宠XBR（看板ID: 32028）· 密室 | 生成时间：2026-05-11 | 指标：89项 · 6大板块</footer>
+
+<script>
+const ml=['25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04'];
+const nv=a=>a.map(v=>parseFloat(String(v).replace(/[%,%]/g,''))||null);
+const c=id=>echarts.init(document.getElementById(id));
+const COL=['#2563EB','#10B981','#F59E0B','#EF4444','#8B5CF6','#0EA5E9','#F97316','#14B8A6','#EC4899','#84CC16'];
+
+// C1 - GTV堆叠+折线
+const c1=c('c1');
+c1.setOption({tooltip:{trigger:'axis'},legend:{data:['实付GTV','货架','大搜','直播','扫码'],bottom:0,textStyle:{fontSize:11}},grid:{left:55,right:20,bottom:50,top:25},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'百万',nameTextStyle:{fontSize:11}},
+series:[
+  {name:'实付GTV',type:'line',data:nv([257.12,273.32,337.97,358.15,179.86,241.12,175.19,205.71,225.66,242.25,188.06,198.71]),lineStyle:{width:3,color:'#2563EB'},symbol:'circle',symbolSize:5,color:'#2563EB',z:10,areaStyle:{color:'rgba(37,99,235,0.05)'}},
+  {name:'货架',type:'bar',data:nv([156.67,169.34,198.88,207.14,106.95,148.02,99.43,112.89,135.66,147.84,110.72,118.01]),color:'rgba(37,99,235,0.3)'},
+  {name:'大搜',type:'bar',data:nv([138.63,151.90,178.73,186.56,96.31,132.97,89.90,102.37,122.55,132.56,99.54,106.30]),color:'rgba(16,185,129,0.3)'},
+  {name:'直播',type:'bar',data:nv([8.02,8.21,31.20,57.52,25.34,26.56,29.66,47.05,19.95,16.40,24.19,24.83]),color:'#F59E0B'},
+  {name:'扫码',type:'bar',data:nv([36.52,37.70,44.42,44.65,24.42,35.54,28.64,28.69,34.22,39.73,30.58,29.81]),color:'rgba(139,92,246,0.4)'},
+]});
+
+// C2 - 订单量
+const c2=c('c2');
+c2.setOption({tooltip:{trigger:'axis'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'千单'},
+series:[{type:'line',data:nv([30.49,33.67,38.55,38.38,19.27,28.47,20.38,20.93,27.19,33.71,22.96,24.92]),lineStyle:{width:2.5},color:'#2563EB',symbol:'circle',symbolSize:4,areaStyle:{color:'rgba(37,99,235,0.07)'},markPoint:{data:[{type:'max',name:'峰'},{type:'min',name:'谷'}]}}]});
+
+// C3 - 单均价
+const c3=c('c3');
+c3.setOption({tooltip:{trigger:'axis'},legend:{data:['实付单均价','货架单均价','扫码单均价'],bottom:0,textStyle:{fontSize:11}},grid:{left:55,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'元'},
+series:[
+  {name:'实付单均价',type:'line',data:nv([272,271,283,301,311,273,287,317,268,257,264,266]),color:COL[0],lineStyle:{width:2},symbol:'circle',symbolSize:4},
+  {name:'货架单均价',type:'line',data:nv([286,292,293,301,339,307,312,336,301,288,294,299]),color:COL[1],lineStyle:{width:2},symbol:'circle',symbolSize:4},
+  {name:'扫码单均价',type:'line',data:nv([180,168,166,164,170,157,155,153,148,157,146,140]),color:COL[2],lineStyle:{width:2},symbol:'circle',symbolSize:4},
+]});
+
+// C4 - 渠道占比饼图
+const c4=c('c4');
+c4.setOption({tooltip:{trigger:'item',formatter:'{b}: {c}M ({d}%)'},legend:{orient:'vertical',right:10,top:'center',textStyle:{fontSize:11}},
+series:[{type:'pie',radius:['38%','65%'],center:['40%','50%'],
+data:[
+  {value:118.01,name:'货架',itemStyle:{color:'#2563EB'}},
+  {value:106.30,name:'大搜',itemStyle:{color:'#0EA5E9'}},
+  {value:29.81,name:'扫码',itemStyle:{color:'#8B5CF6'}},
+  {value:24.83,name:'直播',itemStyle:{color:'#F59E0B'}},
+  {value:9.04,name:'金刚',itemStyle:{color:'#10B981'}},
+  {value:3.78,name:'美联',itemStyle:{color:'#F97316'}},
+  {value:2.67,name:'猜喜',itemStyle:{color:'#EF4444'}},
+  {value:1.74,name:'外投',itemStyle:{color:'#14B8A6'}},
+],label:{fontSize:11},emphasis:{itemStyle:{shadowBlur:6}}}]});
+
+// C5 - 直播vs扫码
+const c5=c('c5');
+c5.setOption({tooltip:{trigger:'axis'},legend:{data:['直播GTV','扫码GTV'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'百万'},
+series:[
+  {name:'直播GTV',type:'bar',data:nv([8.02,8.21,31.20,57.52,25.34,26.56,29.66,47.05,19.95,16.40,24.19,24.83]),color:'#F59E0B'},
+  {name:'扫码GTV',type:'bar',data:nv([36.52,37.70,44.42,44.65,24.42,35.54,28.64,28.69,34.22,39.73,30.58,29.81]),color:'#8B5CF6'},
+]});
+
+// C6 - 流量
+const c6=c('c6');
+c6.setOption({tooltip:{trigger:'axis'},legend:{data:['大搜QV','意向UV'],bottom:0,textStyle:{fontSize:11}},grid:{left:55,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'千次'},
+series:[
+  {name:'大搜QV',type:'line',data:nv([500.08,624.22,744.95,788.99,467.60,529.70,367.64,408.23,489.42,611.61,405.33,445.73]),color:'#2563EB',lineStyle:{width:2.5},areaStyle:{color:'rgba(37,99,235,0.07)'}},
+  {name:'意向UV',type:'line',data:nv([197.76,214.94,263.40,263.06,173.44,198.09,160.52,172.97,199.29,230.95,170.33,174.23]),color:'#10B981',lineStyle:{width:2.5}},
+]});
+
+// C7 - MAU
+const c7=c('c7');
+c7.setOption({tooltip:{trigger:'axis'},legend:{data:['意向MAU(千)','支付用户数(千)'],bottom:0,textStyle:{fontSize:11}},grid:{left:65,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'千人'},
+series:[
+  {name:'意向MAU(千)',type:'bar',data:nv([10754.5,10408.7,12068.69,11923.84,7782.27,7584.80,5912.71,6222.39,7064.99,7536.57,6267.33,7170.45]),color:'rgba(37,99,235,0.25)'},
+  {name:'支付用户数(千)',type:'line',data:nv([668.78,717.11,837.16,820.51,389.98,627.50,421.94,445.62,592.32,653.94,474.78,502.55]),color:'#F59E0B',lineStyle:{width:2.5}},
+]});
+
+// C8 - 访购率
+const c8=c('c8');
+c8.setOption({tooltip:{trigger:'axis',formatter:p=>p[0].name+': '+p[0].value+'%'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:5,max:12},
+series:[{type:'line',data:nv([9.5,9.6,8.9,9.0,6.7,8.5,7.3,7.1,8.0,8.6,7.6,8.1]),color:'#8B5CF6',lineStyle:{width:2.5},areaStyle:{color:'rgba(139,92,246,0.07)'},symbol:'circle',symbolSize:5,markLine:{data:[{type:'average',name:'均值',label:{formatter:'均值: {c}%'}}]}}]});
+
+// C9 - 日均支付用户数
+const c9=c('c9');
+c9.setOption({tooltip:{trigger:'axis'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'千/天'},
+series:[{type:'line',data:nv([25.35,27.99,32.00,31.69,15.81,23.73,16.80,17.27,22.52,27.67,18.59,20.14]),color:'#0EA5E9',lineStyle:{width:2.5},areaStyle:{color:'rgba(14,165,233,0.08)'},markPoint:{data:[{type:'max'},{type:'min'}]}}]});
+
+// C10 - 门店数
+const c10=c('c10');
+c10.setOption({tooltip:{trigger:'axis'},legend:{data:['可合作门店','交易在线门店'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'千家',min:1.8,max:2.5},
+series:[
+  {name:'可合作门店',type:'line',data:nv([2.34,2.35,2.37,2.37,2.34,2.31,2.23,2.21,2.20,2.23,2.18,2.17]),color:'#2563EB',lineStyle:{width:2.5}},
+  {name:'交易在线门店',type:'line',data:nv([2.10,2.11,2.13,2.14,2.10,2.09,2.01,1.99,1.99,2.01,1.98,1.97]),color:'#10B981',lineStyle:{width:2.5,type:'dashed'}},
+]});
+
+// C11 - 动销率
+const c11=c('c11');
+c11.setOption({tooltip:{trigger:'axis',formatter:p=>p[0].name+': '+p[0].value+'%'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:70,max:95},
+series:[{type:'line',data:nv([81.1,85.4,89.5,89.3,76.2,79.5,77.1,78.6,82.0,86.8,79.6,80.3]),color:'#F59E0B',lineStyle:{width:2.5},areaStyle:{color:'rgba(245,158,11,0.08)'},symbol:'circle',symbolSize:5,markLine:{data:[{type:'average'}]}}]});
+
+// C12 - 店均GTV
+const c12=c('c12');
+c12.setOption({tooltip:{trigger:'axis'},grid:{left:70,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'元/店'},
+series:[{type:'bar',data:nv([120373,127721,155534,165124,83888,113574,86258,101436,111327,119805,93514,98763]),
+itemStyle:{color:function(p){const v=p.value; return v>140000?'#EF4444':v>110000?'#F59E0B':'#10B981';}},
+markPoint:{data:[{type:'max',name:'峰值'},{type:'min',name:'低谷'}]}}]});
+
+// C13 - 店均用户
+const c13=c('c13');
+c13.setOption({tooltip:{trigger:'axis'},grid:{left:55,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'人/店'},
+series:[{type:'bar',data:nv([352.31,373.61,431.41,425.57,207.33,329.37,237.35,280.31,367.84,412.23,310.18,326.75]),
+itemStyle:{color:function(p){const v=p.value; return v>400?'#2563EB':v>300?'#0EA5E9':'#10B981';}}}]});
+
+// C14 - 财务收入结构
+const c14=c('c14');
+c14.setOption({tooltip:{trigger:'axis'},legend:{data:['CPS收入','CPC发布额','MEM收入','CPM收入','CPT收入'],bottom:0,textStyle:{fontSize:10}},grid:{left:50,right:15,bottom:45,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'百万'},
+series:[
+  {name:'CPS收入',type:'bar',stack:'s',data:nv([13.87,14.74,17.40,18.49,8.53,12.94,8.73,9.01,12.07,12.79,9.66,9.84]),color:'#2563EB'},
+  {name:'CPC发布额',type:'bar',stack:'s',data:nv([10.34,10.00,12.18,12.53,6.99,9.29,6.78,7.31,8.66,9.20,6.98,7.30]),color:'#0EA5E9'},
+  {name:'MEM收入',type:'bar',stack:'s',data:nv([1.21,1.18,1.23,1.23,1.17,1.19,1.12,1.14,1.14,1.03,1.13,1.10]),color:'#10B981'},
+  {name:'CPM收入',type:'bar',stack:'s',data:nv([0.50,0.51,0.61,0.58,0.42,0.37,0.26,0.28,0.25,0.24,0.17,0.17]),color:'#F59E0B'},
+  {name:'CPT收入',type:'bar',stack:'s',data:nv([0.26,0.28,0.32,0.39,0.44,0.26,0.19,0.19,0.27,0.18,0.16,0.19]),color:'#8B5CF6'},
+]});
+
+// C15 - 佣金率&货币化率
+const c15=c('c15');
+c15.setOption({tooltip:{trigger:'axis'},legend:{data:['佣金率','货币化率'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:3,max:12},
+series:[
+  {name:'佣金率',type:'line',data:nv([6.15,6.23,5.70,5.50,5.54,5.81,5.44,5.04,6.18,6.24,5.94,5.94]),color:'#EF4444',lineStyle:{width:2.5},symbol:'circle',symbolSize:4},
+  {name:'货币化率',type:'line',data:nv([10.2,9.8,9.5,8.7,10.0,9.6,9.7,9.0,10.1,10.2,9.9,10.0]),color:'#2563EB',lineStyle:{width:2.5},symbol:'circle',symbolSize:4},
+]});
+
+// C16 - 美补率
+const c16=c('c16');
+c16.setOption({tooltip:{trigger:'axis'},legend:{data:['总体','货架','扫码','直播'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:0,max:3},
+series:[
+  {name:'总体',type:'line',data:nv([1.0,1.0,1.2,1.3,0.9,0.8,1.1,1.3,0.8,0.7,1.0,1.0]),color:'#2563EB',lineStyle:{width:2.5}},
+  {name:'货架',type:'line',data:nv([1.0,1.1,1.1,1.2,0.8,0.8,1.1,1.2,0.8,0.8,1.1,1.0]),color:'#10B981',lineStyle:{width:2}},
+  {name:'扫码',type:'line',data:nv([1.1,1.1,1.1,1.2,0.9,0.9,1.0,1.0,0.7,0.7,0.7,0.7]),color:'#8B5CF6',lineStyle:{width:2}},
+  {name:'直播',type:'line',data:nv([2.3,2.1,2.4,2.2,1.6,1.6,2.0,2.0,2.0,1.8,1.8,1.9]),color:'#F59E0B',lineStyle:{width:2}},
+]});
+
+// C17 - GTVM值
+const c17=c('c17');
+c17.setOption({tooltip:{trigger:'axis',formatter:p=>p[0].name+': '+p[0].value+'%'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:88,max:100},
+series:[{type:'line',data:nv([97.2,97.0,97.6,95.5,93.2,94.2,91.3,91.6,92.6,93.4,92.0,91.9]),color:'#EF4444',lineStyle:{width:2.5},areaStyle:{color:'rgba(239,68,68,0.07)'},symbol:'circle',symbolSize:5}]});
+
+// C18 - MEM
+const c18=c('c18');
+c18.setOption({tooltip:{trigger:'axis'},legend:{data:['MEM付费门店(千)','新签门店(百)'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value'},
+series:[
+  {name:'MEM付费门店(千)',type:'line',data:nv([2.16,2.17,2.19,2.18,2.20,2.14,2.07,2.07,2.06,2.05,2.04,2.05]),color:'#2563EB',lineStyle:{width:2.5},symbol:'circle',symbolSize:4},
+  {name:'新签门店(百)',type:'bar',data:nv([5,5,5,3,7,2,3,5,4,3,2,6]),color:'rgba(16,185,129,0.4)'},
+]});
+
+// C19 - 续约率
+const c19=c('c19');
+c19.setOption({tooltip:{trigger:'axis',formatter:p=>p[0].name+': '+p[0].value+'%'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:78,max:98},
+series:[{type:'line',data:nv([92.7,86.1,88.8,87.9,89.3,84.0,85.6,90.6,89.1,92.6,83.3,92.9]),color:'#10B981',lineStyle:{width:2.5},areaStyle:{color:'rgba(16,185,129,0.08)'},symbol:'circle',symbolSize:5,markLine:{data:[{type:'average',label:{formatter:'均值: {c}%'}}]}}]});
+
+// C20 - CPC曝光
+const c20=c('c20');
+c20.setOption({tooltip:{trigger:'axis'},legend:{data:['CPC曝光量(百万)','CPC点击量(百万)'],bottom:0},grid:{left:50,right:15,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'百万'},
+series:[
+  {name:'CPC曝光量(百万)',type:'bar',data:nv([101.36,111.02,151.56,175.89,111.98,125.52,85.39,68.74,69.14,87.77,69.27,68.64]),color:'rgba(37,99,235,0.3)'},
+  {name:'CPC点击量(百万)',type:'line',data:nv([5.13,5.21,6.74,7.19,4.64,5.75,4.03,4.43,4.89,5.73,4.26,4.19]),color:'#F59E0B',lineStyle:{width:2.5},symbol:'circle',symbolSize:4},
+]});
+
+// C21 - CTR
+const c21=c('c21');
+c21.setOption({tooltip:{trigger:'axis',formatter:p=>p[0].name+': '+p[0].value+'%'},grid:{left:50,right:15,bottom:25,top:20},
+xAxis:{type:'category',data:ml},yAxis:{type:'value',name:'%',min:3,max:8},
+series:[{type:'line',data:nv([5.1,4.7,4.4,4.1,4.1,4.6,4.7,6.4,7.1,6.5,6.1,6.1]),color:'#8B5CF6',lineStyle:{width:2.5},areaStyle:{color:'rgba(139,92,246,0.08)'},symbol:'circle',symbolSize:5}]});
+
+// C22 - CPC ARPU
+const c22=c('c22');
+c22.setOption({tooltip:{trigger:'axis'},legend:{data:['日均门店ARPU(元)','预算消耗比(%)'],bottom:0},grid:{left:50,right:55,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:[{type:'value',name:'元'},{type:'value',name:'%',min:40,max:70}],
+series:[
+  {name:'日均门店ARPU(元)',type:'bar',data:nv([373,365,403,412,273,336,282,297,342,378,290,299]),color:'rgba(37,99,235,0.35)',yAxisIndex:0},
+  {name:'预算消耗比(%)',type:'line',data:nv([56.5,60.2,65.4,64.3,48.7,57.6,48.9,56.2,63.0,63.2,56.0,58.0]),color:'#F59E0B',lineStyle:{width:2.5},yAxisIndex:1},
+]});
+
+// C23 - CPC门店数&渗透率
+const c23=c('c23');
+c23.setOption({tooltip:{trigger:'axis'},legend:{data:['CPC在线门店(千)','渗透率(%)'],bottom:0},grid:{left:50,right:55,bottom:40,top:20},
+xAxis:{type:'category',data:ml},yAxis:[{type:'value',name:'千家',min:0.7,max:1.1},{type:'value',name:'%',min:45,max:56}],
+series:[
+  {name:'CPC在线门店(千)',type:'bar',data:nv([0.90,0.91,0.98,0.98,0.85,0.89,0.80,0.79,0.82,0.87,0.78,0.81]),color:'rgba(14,165,233,0.35)',yAxisIndex:0},
+  {name:'渗透率(%)',type:'line',data:nv([52.2,50.3,51.0,51.2,52.8,53.3,51.0,50.3,49.8,49.7,48.8,51.1]),color:'#EF4444',lineStyle:{width:2.5},yAxisIndex:1},
+]});
+
+// Build table
+const TD=[
+  {g:'交易',m:'实付GTV',u:'百万',v:[257.12,273.32,337.97,358.15,179.86,241.12,175.19,205.71,225.66,242.25,188.06,198.71],yo:['3.5%','-0.2%'],mo:['-22.4%','5.7%']},
+  {g:'交易',m:'货架实付GTV',u:'百万',v:[156.67,169.34,198.88,207.14,106.95,148.02,99.43,112.89,135.66,147.84,110.72,118.01],yo:['',''],mo:['','']},
+  {g:'交易',m:'猜喜实付GTV',u:'百万',v:[1.27,1.55,2.55,3.11,1.50,2.09,1.40,1.57,2.06,2.81,2.14,2.67],yo:['',''],mo:['','']},
+  {g:'交易',m:'扫码实付GTV',u:'百万',v:[36.52,37.70,44.42,44.65,24.42,35.54,28.64,28.69,34.22,39.73,30.58,29.81],yo:['',''],mo:['','']},
+  {g:'交易',m:'扫码实付GTV占比',u:'%',v:['14.2%','13.8%','13.1%','12.5%','13.6%','14.7%','16.4%','13.9%','15.2%','16.4%','16.3%','15.0%'],yo:['',''],mo:['','']},
+  {g:'交易',m:'直播支付GTV',u:'百万',v:[8.02,8.21,31.20,57.52,25.34,26.56,29.66,47.05,19.95,16.40,24.19,24.83],yo:['',''],mo:['','']},
+  {g:'交易',m:'大搜实付GTV',u:'百万',v:[138.63,151.90,178.73,186.56,96.31,132.97,89.90,102.37,122.55,132.56,99.54,106.30],yo:['',''],mo:['','']},
+  {g:'交易',m:'金刚实付GTV',u:'百万',v:[16.77,15.89,17.60,17.47,9.14,12.97,8.13,8.95,11.05,12.47,9.03,9.04],yo:['',''],mo:['','']},
+  {g:'交易',m:'美联实付GTV',u:'百万',v:[4.36,3.89,7.52,7.02,2.93,3.56,2.44,3.02,2.63,2.31,2.91,3.78],yo:['',''],mo:['','']},
+  {g:'交易',m:'外投实付GTV',u:'百万',v:[2.96,2.96,4.23,5.34,1.54,1.54,1.88,2.10,1.35,1.65,1.39,1.74],yo:['',''],mo:['','']},
+  {g:'交易',m:'实付GTVM值',u:'%',v:['97.2%','97.0%','97.6%','95.5%','93.2%','94.2%','91.3%','91.6%','92.6%','93.4%','92.0%','91.9%'],yo:['',''],mo:['','']},
+  {g:'交易',m:'日均支付订单量',u:'千',v:[30.49,33.67,38.55,38.38,19.27,28.47,20.38,20.93,27.19,33.71,22.96,24.92],yo:['',''],mo:['','']},
+  {g:'交易',m:'实付单均价',u:'元',v:[272,271,283,301,311,273,287,317,268,257,264,266],yo:['',''],mo:['','']},
+  {g:'交易',m:'货架实付单均价',u:'元',v:[286,292,293,301,339,307,312,336,301,288,294,299],yo:['',''],mo:['','']},
+  {g:'交易',m:'扫码实付单均价',u:'元',v:[180,168,166,164,170,157,155,153,148,157,146,140],yo:['',''],mo:['','']},
+  {g:'交易',m:'直播实付单均价',u:'元',v:[1562,1692,2719,3186,2013,2803,3553,3534,3213,3350,4078,4001],yo:['',''],mo:['','']},
+  {g:'流量',m:'日均App大搜QV',u:'千',v:[500.08,624.22,744.95,788.99,467.60,529.70,367.64,408.23,489.42,611.61,405.33,445.73],yo:['',''],mo:['','']},
+  {g:'流量',m:'日均App意向UV',u:'千',v:[197.76,214.94,263.40,263.06,173.44,198.09,160.52,172.97,199.29,230.95,170.33,174.23],yo:['',''],mo:['','']},
+  {g:'流量',m:'日均支付用户数',u:'千',v:[25.35,27.99,32.00,31.69,15.81,23.73,16.80,17.27,22.52,27.67,18.59,20.14],yo:['',''],mo:['','']},
+  {g:'流量',m:'日均App意向访购率',u:'%',v:['9.5%','9.6%','8.9%','9.0%','6.7%','8.5%','7.3%','7.1%','8.0%','8.6%','7.6%','8.1%'],yo:['',''],mo:['','']},
+  {g:'流量',m:'意向MAU',u:'千',v:[10754.5,10408.7,12068.69,11923.84,7782.27,7584.80,5912.71,6222.39,7064.99,7536.57,6267.33,7170.45],yo:['',''],mo:['','']},
+  {g:'流量',m:'支付用户数',u:'千',v:[668.78,717.11,837.16,820.51,389.98,627.50,421.94,445.62,592.32,653.94,474.78,502.55],yo:['',''],mo:['','']},
+  {g:'供给',m:'日均可合作门店数',u:'千',v:[2.34,2.35,2.37,2.37,2.34,2.31,2.23,2.21,2.20,2.23,2.18,2.17],yo:['',''],mo:['','']},
+  {g:'供给',m:'日均交易在线门店数',u:'千',v:[2.10,2.11,2.13,2.14,2.10,2.09,2.01,1.99,1.99,2.01,1.98,1.97],yo:['',''],mo:['','']},
+  {g:'供给',m:'日均交易在线门店支付动销率',u:'%',v:['81.1%','85.4%','89.5%','89.3%','76.2%','79.5%','77.1%','78.6%','82.0%','86.8%','79.6%','80.3%'],yo:['',''],mo:['','']},
+  {g:'供给',m:'支付动销门店店均实付GTV',u:'元',v:[120373,127721,155534,165124,83888,113574,86258,101436,111327,119805,93514,98763],yo:['',''],mo:['','']},
+  {g:'供给',m:'支付动销门店店均支付用户数',u:'个',v:[352.31,373.61,431.41,425.57,207.33,329.37,237.35,280.31,367.84,412.23,310.18,326.75],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'税后财务收入',u:'百万',v:[26.16,26.67,31.70,33.19,17.52,24.02,17.06,17.90,22.37,23.43,18.09,18.58],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'税后CPS收入',u:'百万',v:[13.87,14.74,17.40,18.49,8.53,12.94,8.73,9.01,12.07,12.79,9.66,9.84],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'佣金率',u:'%',v:['6.15%','6.23%','5.70%','5.50%','5.54%','5.81%','5.44%','5.04%','6.18%','6.24%','5.94%','5.94%'],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'税后CPC发布额',u:'百万',v:[10.34,10.00,12.18,12.53,6.99,9.29,6.78,7.31,8.66,9.20,6.98,7.30],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'剔预估返佣货币化率',u:'%',v:['10.2%','9.8%','9.5%','8.7%','10.0%','9.6%','9.7%','9.0%','10.1%','10.2%','9.9%','10.0%'],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'消费美补率（含作弊）',u:'%',v:['1.0%','1.0%','1.2%','1.3%','0.9%','0.8%','1.1%','1.3%','0.8%','0.7%','1.0%','1.0%'],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'货架消费美补率',u:'%',v:['1.0%','1.1%','1.1%','1.2%','0.8%','0.8%','1.1%','1.2%','0.8%','0.8%','1.1%','1.0%'],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'扫码消费美补率',u:'%',v:['1.1%','1.1%','1.1%','1.2%','0.9%','0.9%','1.0%','1.0%','0.7%','0.7%','0.7%','0.7%'],yo:['',''],mo:['','']},
+  {g:'盈亏',m:'直播消费美补率',u:'%',v:['2.3%','2.1%','2.4%','2.2%','1.6%','1.6%','2.0%','2.0%','2.0%','1.8%','1.8%','1.9%'],yo:['',''],mo:['','']},
+  {g:'实付GTVM',m:'实付GTVM值',u:'%',v:['97.2%','97.0%','97.6%','95.5%','93.2%','94.2%','91.3%','91.6%','92.6%','93.4%','92.0%','91.9%'],yo:['',''],mo:['','']},
+  {g:'商户通',m:'MEM付费门店数',u:'千',v:[2.16,2.17,2.19,2.18,2.20,2.14,2.07,2.07,2.06,2.05,2.04,2.05],yo:['',''],mo:['','']},
+  {g:'商户通',m:'MEM付费新签门店数',u:'千',v:[0.05,0.05,0.05,0.03,0.07,0.02,0.03,0.05,0.04,0.03,0.02,0.06],yo:['',''],mo:['','']},
+  {g:'商户通',m:'当月MEM付费综合续约率',u:'%',v:['92.7%','86.1%','88.8%','87.9%','89.3%','84.0%','85.6%','90.6%','89.1%','92.6%','83.3%','92.9%'],yo:['',''],mo:['','']},
+  {g:'CPC流量',m:'CPC有效曝光量',u:'百万',v:[101.36,111.02,151.56,175.89,111.98,125.52,85.39,68.74,69.14,87.77,69.27,68.64],yo:['',''],mo:['','']},
+  {g:'CPC流量',m:'CPC广告UV_CTR',u:'%',v:['5.1%','4.7%','4.4%','4.1%','4.1%','4.6%','4.7%','6.4%','7.1%','6.5%','6.1%','6.1%'],yo:['',''],mo:['','']},
+  {g:'CPC流量',m:'CPC有效点击量',u:'百万',v:[5.13,5.21,6.74,7.19,4.64,5.75,4.03,4.43,4.89,5.73,4.26,4.19],yo:['',''],mo:['','']},
+  {g:'CPC供给',m:'日均CPC有效在线门店数',u:'千',v:[0.90,0.91,0.98,0.98,0.85,0.89,0.80,0.79,0.82,0.87,0.78,0.81],yo:['',''],mo:['','']},
+  {g:'CPC供给',m:'日均CPC消耗在线门店渗透率',u:'%',v:['52.2%','50.3%','51.0%','51.2%','52.8%','53.3%','51.0%','50.3%','49.8%','49.7%','48.8%','51.1%'],yo:['',''],mo:['','']},
+  {g:'CPC供给',m:'日均CPC门店ARPU',u:'元',v:[373,365,403,412,273,336,282,297,342,378,290,299],yo:['',''],mo:['','']},
+  {g:'CPC供给',m:'CPC预算消耗比',u:'%',v:['56.5%','60.2%','65.4%','64.3%','48.7%','57.6%','48.9%','56.2%','63.0%','63.2%','56.0%','58.0%'],yo:['',''],mo:['','']},
+];
+
+const tb=document.getElementById('tbody');
+const pc=v=>{if(!v&&v!==0)return'<td>-</td>';const s=String(v);if(s.startsWith('-')&&s.includes('%'))return`<td class="neg">${s}</td>`;if(s.includes('%')&&!s.startsWith('-')&&parseFloat(s)>0)return`<td class="pos">${s}</td>`;return`<td>${s}</td>`;};
+TD.forEach(r=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><span class="gtag">${r.g}</span></td><td>${r.m}</td><td style="color:var(--muted);font-size:11px">${r.u}</td>`+
+    r.v.map(v=>`<td>${v}</td>`).join('')+
+    pc(r.yo[0])+pc(r.yo[1])+pc(r.mo[0])+pc(r.mo[1]);
+  tb.appendChild(tr);
+});
+
+window.addEventListener('resize',()=>{
+  [c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23].forEach(ch=>ch.resize());
+});
+</script>
+</body>
+</html>
+
